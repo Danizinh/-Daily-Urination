@@ -1,9 +1,9 @@
 <?php
 session_start();
-require_once dirname(__DIR__, 3) . "/src/controllers/listar_pacientes.php";
-require_once dirname(__DIR__, 3) . "/src/models/Paciente.php";
-require_once dirname(__DIR__, 3) . "/src/models/Usuario.php";
-require_once dirname(__DIR__, 3) . "/connection/conn.php";
+require_once dirname(__DIR__, 2) . "/app/Controllers/listar_pacientes.php";
+require_once dirname(__DIR__, 2) . "/app/Models/Paciente.php";
+require_once dirname(__DIR__, 2) . "/app/Models/Usuario.php";
+require_once dirname(__DIR__, 2) . "/config/connection/conn.php";
 require_once dirname(__DIR__, 3) . "/src/DAO/PacienteDAO.php";
 
 if (!isset($_SESSION['id'])) {
@@ -17,15 +17,15 @@ if (!isset($_SESSION['id'])) {
 <head>
     <meta charset="UTF-8">
     <title>System of login</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200&family=Nunito:wght@200&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../../view/public/assets/css/style.css">
-    <link rel="stylesheet" href="../../view/public/assets/css/profile.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/profile.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@^3"></script>
     <script src="https://cdn.jsdelivr.net/npm/luxon@^2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@^1"></script>
@@ -87,7 +87,7 @@ if (!isset($_SESSION['id'])) {
         </div>
         <ul class="nav-list">
             <li>
-                <a href="../../view/public/platform.php">
+                <a href="platform.php">
                     <i class='bx bx-grid-alt'></i>
                     <span class=" links_name">Dashboard</span>
                 </a>
@@ -97,7 +97,7 @@ if (!isset($_SESSION['id'])) {
             <li class="profile">
 
                 <div class="d-flex">
-                    <a href="../../controllers/exit.php" class="btn btn-danger me-5"><i class='bx bx-log-out'
+                    <a href="../../app/Controllers/exit.php" class="btn btn-danger me-5"><i class='bx bx-log-out'
                             id="log_out"></i></a>
                 </div>
             </li>
@@ -173,7 +173,7 @@ if (!isset($_SESSION['id'])) {
     </section>
     <script>
     <?php foreach ($pacientes as $paciente) : ?>
-    fetch('../../controllers/listarMiccao.php?pacienteId=<?= $paciente->getIdPaciente() ?>')
+    fetch('../../app/Controllers/listarMiccao.php?pacienteId=<?= $paciente->getIdPaciente() ?>')
         .then(response => response.json())
         .then(chartData => {
             console.log(chartData.miccao);
@@ -234,7 +234,7 @@ if (!isset($_SESSION['id'])) {
         });
     <?php endforeach; ?>
     </script>
-    <script src="../public/assets/js/script.js" defer></script>
+    <script src="../assets/js/script.js" defer></script>
 
 </body>
 
