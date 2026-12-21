@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../src/styles/style.css">
+    <link rel="stylesheet" href="../assets/css/legacy-style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../src/styles/style.css">
+    <link rel="stylesheet" href="../assets/css/legacy-style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100&display=swap" rel="stylesheet">
     <title>Faça login</title>
 </head>
@@ -21,7 +21,7 @@
                 <h1>Sign In</h1>
                 <div>Faça login para usar a plataforma</div>
             </div>
-            <form class="card-form" action="../../controllers/efetuar_login.php" method="POST">
+            <form class="card-form" action="../../app/Controllers/efetuar_login.php" method="POST">
                 <div class="form-item">
                     <span class="form-item-icon material-symbols-rounded"></span>
                     <input name="email" type="text" placeholder="email@email.com" id="emailForm" autocomplete="off" required>
@@ -31,12 +31,12 @@
                     <input type="password" name="senha_crypt" placeholder="**********" id="passwordForm" autocomplete="off" required>
                 </div>
                 <div class="form-item-other">
-                    <a href="../../view/public/request-reset.php">Esqueci a minha senha!</a>
+                    <a href="request-reset.php">Esqueci a minha senha!</a>
                 </div>
                 <button type="submit" name="submit">Sign In</button>
             </form>
             <div class="card-footer">
-                Não tem uma conta?<a href="../../view/public/cadastro.php">Criar uma conta gratuita.</a>
+                Não tem uma conta?<a href="cadastro.php">Criar uma conta gratuita.</a>
             </div>
             <?php
             if (isset($_GET["erro"])) {
