@@ -2,5 +2,5 @@
 session_start();
 session_unset();
 session_destroy();
-header("Location: ../view/public/login.php");
+header("Location: ../../public/pages/login.php");
 exit;
