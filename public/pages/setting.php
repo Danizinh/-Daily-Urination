@@ -1,10 +1,10 @@
 <?php
 session_start();
-require_once(__DIR__ . "/../../controllers/listar_Medico.php");
-require_once(__DIR__ . "/../../models/Medico.php");
-require_once("../../models/Usuario.php");
-require_once(__DIR__ . "/../../DAO/MedicoDAO.php");
-require_once(__DIR__ . "/../../../connection/conn.php");
+require_once(__DIR__ . "/../../app/Controllers/listar_Medico.php");
+require_once(__DIR__ . "/../../app/Models/Medico.php");
+require_once("../../app/Models/Usuario.php");
+require_once(__DIR__ . "/../../app/DAO/MedicoDAO.php");
+require_once(__DIR__ . "/../../config/connection/conn.php");
 
 
 if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
@@ -12,7 +12,7 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
 } else {
     unset($_SESSION['email']);
     unset($_SESSION['senha_crypt']);
-    header('Location: ../../view/public/login.php');
+    header('Location: login.php');
 }
 ?>
 <!DOCTYPE html>
@@ -21,15 +21,15 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
 <head>
     <meta charset="UTF-8">
     <title>System of login</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200&family=Nunito:wght@200&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../../view/public/assets/css/style.css">
-    <link rel="stylesheet" href="../../view/public/assets/css/profile.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/profile.css">
 
     <meta name="description"
         content="Sejam bem vindos(a) venham conhecer nossa novas formas de desenvolvimentos e grande novas tecnologias">
@@ -44,21 +44,21 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
         </div>
         <ul class="nav-list">
             <li>
-                <a href="../public/system.php">
+                <a href="system.php">
                     <i class='bx bx-grid-alt'></i>
                     <span class="links_name">Dashboard</span>
                 </a>
                 <span class="tooltip">Dashboard</span>
             </li>
             <li>
-                <a href="../../view/public/analytics.php">
+                <a href="analytics.php">
                     <i class='bx bx-pie-chart-alt-2'></i>
                     <span class="links_name">Analytics</span>
                 </a>
                 <span class="tooltip">Analytics</span>
             </li>
             <li>
-                <a href="../public/setting.php">
+                <a href="setting.php">
                     <i class='bx bx-cog'></i>
                     <span class="links_name">Setting</span>
                 </a>
@@ -67,7 +67,7 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
             <li class="profile">
 
                 <div class="d-flex">
-                    <a href="../../controllers/exit.php" class="btn btn-danger me-5"><i class='bx bx-log-out'
+                    <a href="../../app/Controllers/exit.php" class="btn btn-danger me-5"><i class='bx bx-log-out'
                             id="log_out"></i></a>
                 </div>
             </li>
@@ -83,7 +83,7 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
                 <div class="container">
                     <h1 class="h-1">Informações</h1>
                     <div class="input_all">
-                        <form action="../../controllers/atualizar_Usuario.php" method="POST" id="form">
+                        <form action="../../app/Controllers/atualizar_Usuario.php" method="POST" id="form">
                             <div class="location-div">
 
                                 <input type="text" name="id" id="id" require_onced placeholder=""
@@ -262,8 +262,8 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
 
     }
     </script>
-    <script type="text/javascript" src="../../view/public/assets/js/jquery-3.4.1.min.js" defer></script>
-    <script src="../public/assets/js/script.js" defer></script>
+    <script type="text/javascript" src="assets/js/jquery-3.4.1.min.js" defer></script>
+    <script src="../assets/js/script.js" defer></script>
 
 </body>
 
