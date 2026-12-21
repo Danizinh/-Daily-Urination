@@ -1,11 +1,11 @@
 <?php
 session_start();
 date_default_timezone_set('America/Sao_Paulo');
-require_once dirname(__DIR__, 3) . "/global/src/DAO/MiccaoDAO.php";
-require_once dirname(__DIR__, 3) . "/global/src/models/Miccao.php";
-require_once dirname(__DIR__, 3) . "/global/src/models/Usuario.php";
-require_once dirname(__DIR__, 3) . "/global/src/models/Paciente.php";
-require_once dirname(__DIR__, 3) . "/global/connection/conn.php";
+require_once dirname(__DIR__, 2) . "/app/DAO/MiccaoDAO.php";
+require_once dirname(__DIR__, 2) . "/app/Models/Miccao.php";
+require_once dirname(__DIR__, 2) . "/app/Models/Usuario.php";
+require_once dirname(__DIR__, 2) . "/app/Models/Paciente.php";
+require_once dirname(__DIR__, 2) . "/config/connection/conn.php";
 
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -23,7 +23,7 @@ if (isset($_POST['submit'])) {
             $miccao = new Miccao($urgencia, $horario, $volumeUrinado, $idPaciente,$tipo);
             $miccaoDAO = new MiccaoDAO($pdo->getConnection());
             $result = $miccaoDAO->inserirMiccao($miccao);
-            header('Location:../view/public/analytics.php');
+            header('Location:../../public/pages/analytics.php');
             exit();
         } catch (PDOException $e) {
             echo "entrou no catch";
