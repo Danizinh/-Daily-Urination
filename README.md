@@ -14,47 +14,46 @@
 
 ### Sobre o projeto
 
-**Daily Urination** é um projeto acadêmico desenvolvido como Trabalho de Conclusão de Curso (TCC). A proposta é oferecer um diário miccional digital para ajudar pessoas a registrar seus episódios de micção e permitir que profissionais de saúde acompanhem essas informações.
+**Daily Urination** é uma aplicação acadêmica que propõe um diário miccional digital. Pacientes podem registrar episódios de micção, enquanto profissionais de saúde podem consultar informações relacionadas ao acompanhamento.
 
-O objetivo é organizar os registros em um só lugar e facilitar a visualização de padrões que podem ser discutidos entre paciente e profissional de saúde. A aplicação não substitui avaliação, diagnóstico ou orientação médica.
+O objetivo desta etapa de desenvolvimento é modernizar e reorganizar a estrutura do projeto, melhorar a separação de responsabilidades e tornar o código mais claro e fácil de manter. O foco atual está na organização do backend e na estrutura orientada a objetos; a interface poderá ser aprimorada em uma etapa posterior.
+
+A aplicação não substitui avaliação, diagnóstico ou orientação médica.
 
 ### Funcionalidades
 
-Com base na implementação atual do repositório, o projeto contempla:
+Com base na implementação existente, o projeto contempla:
 
 - Cadastro e autenticação de usuários.
-- Fluxos distintos para pacientes e médicos.
+- Fluxos para pacientes e médicos.
 - Associação de pacientes a médicos.
 - Registro de episódios miccionais, incluindo horário, volume e classificação.
-- Consulta de registros e visualização de dados do paciente.
-- Área de acesso do médico para acompanhamento de pacientes.
-- Fluxo de solicitação e redefinição de senha por e-mail (requer configuração de SMTP).
+- Consulta de registros e visualização de informações relacionadas aos pacientes.
+- Fluxo de redefinição de senha por e-mail, sujeito à configuração do serviço de envio.
 
-**Em desenvolvimento / a confirmar:** o registro de ingestão de líquidos aparece na proposta original do projeto, mas ainda precisa ser confirmado e integrado à implementação atual.
+Algumas funcionalidades e integrações ainda podem exigir revisão e validação.
 
 ### Tecnologias
 
 | Tecnologia | Uso |
 |---|---|
-| PHP | Linguagem do backend |
+| PHP | Backend |
 | MySQL | Banco de dados relacional |
-| PDO | Comunicação entre PHP e MySQL |
+| PDO | Comunicação com o banco de dados |
 | Composer | Gerenciamento de dependências PHP |
-| PHP dotenv | Leitura de variáveis de ambiente |
+| PHP dotenv | Carregamento de variáveis de ambiente |
 | HTML, CSS e JavaScript | Interface e interações no navegador |
-| PHPMailer | Envio de e-mails no fluxo de redefinição de senha |
+| PHPMailer | Envio de e-mails |
 
 ### Requisitos
 
-Antes de começar, instale:
-
-- PHP com as extensões `PDO` e `pdo_mysql` habilitadas.
+- PHP com as extensões `PDO` e `pdo_mysql`.
 - Composer 2.
-- MySQL 8.0 ou uma versão compatível.
+- MySQL 8.0 ou versão compatível.
 - Git.
-- Um servidor web local ou o servidor embutido do PHP.
+- Servidor web local ou servidor embutido do PHP para desenvolvimento.
 
-Confira as instalações:
+Verifique as instalações:
 
 ```bash
 php -v
@@ -62,83 +61,71 @@ composer --version
 mysql --version
 ```
 
-### Instalação
+### Instalação e configuração
 
-#### 1. Clone o repositório
+1. Clone o repositório:
 
 ```bash
 git clone https://github.com/Danizinh/-Daily-Urination.git
 cd -Daily-Urination
 ```
 
-Se estiver trabalhando em uma branch específica de desenvolvimento, faça checkout dela depois do clone:
-
-```bash
-git switch refactor/structure-cleanup
-```
-
-#### 2. Instale as dependências PHP
-
-Na raiz do projeto, onde está o arquivo `composer.json`, execute:
+2. Instale as dependências:
 
 ```bash
 composer install
 ```
 
-O Composer instalará as dependências registradas em `composer.lock` e criará a pasta `vendor/`.
+3. Configure as variáveis de ambiente necessárias para a conexão com o banco de dados e os serviços utilizados pela aplicação. Não publique credenciais ou arquivos com segredos no repositório.
 
-#### 3. Inicie o servidor local
+4. Crie o banco de dados MySQL e importe o script disponível em `database/database.sql`.
 
-A página de login está atualmente em `TCC/global/src/view/public/login.php`. A partir da raiz do repositório, execute:
+5. Configure o servidor web para servir os arquivos públicos a partir de `public/`. Para desenvolvimento local, confirme os caminhos de entrada da aplicação antes de iniciar o servidor.
 
-```bash
-php -S 127.0.0.1:8000 -t TCC/global/src/view/public
-```
+> A configuração de execução ainda deve ser validada após a reorganização dos caminhos e das dependências entre as camadas.
 
-Acesse no navegador:
+### Estrutura do projeto
 
-```text
-http://127.0.0.1:8000/login.php
-```
-
-O servidor embutido do PHP é indicado apenas para desenvolvimento local, não para produção.
-
-### Estrutura atual do projeto
-
-A estrutura abaixo representa a organização existente no repositório neste momento:
+A branch de reorganização utiliza a seguinte estrutura:
 
 ```text
 .
-├── TCC/
-│   └── global/
-│       ├── connection/       # Conexão com o banco de dados
-│       ├── server/           # Script SQL do banco
-│       └── src/
-│           ├── DAO/          # Acesso a dados
-│           ├── controllers/  # Fluxos e requisições da aplicação
-│           ├── models/       # Entidades e modelos
-│           └── view/
-│               └── public/   # Páginas, CSS e JavaScript
-├── .env.example
-├── .gitignore
+├── app/
+│   ├── Controllers/       # Recebe e coordena as requisições
+│   ├── DAO/               # Acesso e operações de persistência
+│   ├── Models/            # Modelos e entidades do domínio
+│   └── ThirdParty/
+│       └── PHPMailer/     # Biblioteca de envio de e-mails
+├── config/
+│   └── connection/        # Configuração da conexão
+├── database/
+│   └── database.sql       # Script do banco de dados
+├── public/
+│   ├── pages/             # Páginas da aplicação
+│   └── assets/
+│       ├── css/           # Folhas de estilo
+│       └── js/            # Scripts do navegador
+├── vendor/                # Dependências instaladas pelo Composer
+├── .env                   # Configurações locais; não versionar
 ├── composer.json
 ├── composer.lock
-└── vendor/                   # Gerado pelo Composer; não versionar
+└── README.md
 ```
 
-A estrutura poderá mudar durante a etapa de reorganização. Quando isso acontecer, este documento deverá ser atualizado junto com as alterações.
+A organização pode evoluir conforme a revisão das Models, DAOs, Controllers e dos caminhos de integração. A estrutura documentada deve acompanhar as alterações efetivamente realizadas no código.
 
-### Como contribuir
+### Desenvolvimento e contribuição
 
-1. Crie uma branch para sua alteração.
-2. Faça mudanças pequenas e específicas.
-3. Teste os fluxos afetados.
-4. Atualize a documentação quando necessário.
-5. Abra um Pull Request descrevendo o motivo e o impacto da mudança.
+- Trabalhe em uma branch específica para cada conjunto de alterações.
+- Mantenha os commits pequenos e com escopo claro.
+- Revise os arquivos afetados antes de alterar outras camadas.
+- Verifique a sintaxe dos arquivos PHP modificados.
+- Teste os fluxos impactados e atualize esta documentação quando necessário.
+- Descreva o objetivo e o impacto das mudanças em cada Pull Request.
 
 ### Licença
 
-Nenhuma licença de uso foi identificada neste repositório até o momento. Consulte a autora antes de reutilizar, distribuir ou modificar o projeto fora dos limites permitidos.
+Este repositório não apresenta uma licença de uso identificada. Antes de reutilizar, distribuir ou modificar o projeto fora dos limites permitidos, consulte a autora.
 
 ---
 
@@ -146,45 +133,44 @@ Nenhuma licença de uso foi identificada neste repositório até o momento. Cons
 
 ### About the project
 
-**Daily Urination** is an academic project developed as a final-year course project. It aims to provide a digital voiding diary where patients can record urination events and healthcare professionals can review those records.
+**Daily Urination** is an academic application built around the idea of a digital voiding diary. Patients can record urination events, while healthcare professionals can review information related to patient follow-up.
 
-The goal is to keep records organized and make it easier for patients and healthcare professionals to discuss urinary patterns. This application does not replace medical assessment, diagnosis, or professional advice.
+The current development phase focuses on modernizing and reorganizing the project structure, improving separation of concerns, and making the codebase easier to understand and maintain. The current priority is backend organization and object-oriented structure; the user interface can be improved in a later phase.
+
+This application does not replace medical assessment, diagnosis, or professional advice.
 
 ### Features
 
-Based on the current repository implementation, the project includes:
+Based on the existing implementation, the project includes:
 
 - User registration and authentication.
-- Separate workflows for patients and doctors.
+- Patient and doctor workflows.
 - Patient-to-doctor association.
 - Voiding event records, including time, volume, and classification.
-- Record retrieval and patient data visualization.
-- A doctor-facing area for patient follow-up.
-- Email-based password reset flow (requires SMTP configuration).
+- Record retrieval and patient-related information views.
+- Email-based password reset flow, subject to email service configuration.
 
-**Planned / to be verified:** fluid intake tracking is mentioned in the original project proposal, but it still needs to be verified and integrated into the current implementation.
+Some features and integrations may still require review and validation.
 
 ### Technologies
 
 | Technology | Purpose |
 |---|---|
-| PHP | Backend programming language |
+| PHP | Backend |
 | MySQL | Relational database |
-| PDO | PHP-to-MySQL database access |
+| PDO | Database access |
 | Composer | PHP dependency management |
 | PHP dotenv | Environment variable loading |
 | HTML, CSS and JavaScript | Browser interface and interactions |
-| PHPMailer | Email delivery for password reset |
+| PHPMailer | Email delivery |
 
 ### Requirements
-
-Install the following tools before getting started:
 
 - PHP with the `PDO` and `pdo_mysql` extensions enabled.
 - Composer 2.
 - MySQL 8.0 or a compatible version.
 - Git.
-- A local web server or PHP's built-in development server.
+- A local web server or PHP's built-in server for development.
 
 Verify your installation:
 
@@ -194,80 +180,68 @@ composer --version
 mysql --version
 ```
 
-### Installation
+### Installation and configuration
 
-#### 1. Clone the repository
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/Danizinh/-Daily-Urination.git
 cd -Daily-Urination
 ```
 
-If you are working on a specific development branch, switch to it after cloning:
-
-```bash
-git switch refactor/structure-cleanup
-```
-
-#### 2. Install PHP dependencies
-
-From the project root, where `composer.json` is located, run:
+2. Install the dependencies:
 
 ```bash
 composer install
 ```
 
-Composer will install the dependencies recorded in `composer.lock` and create the `vendor/` directory.
+3. Configure the environment variables required for the database connection and the services used by the application. Do not commit credentials or secret files.
 
-#### 3. Start the local server
+4. Create the MySQL database and import the script located at `database/database.sql`.
 
-The current login page is located at `TCC/global/src/view/public/login.php`. From the repository root, run:
+5. Configure the web server to serve public files from `public/`. For local development, verify the application's entry points before starting the server.
 
-```bash
-php -S 127.0.0.1:8000 -t TCC/global/src/view/public
-```
+> The runtime configuration still needs to be validated after the path and layer-dependency reorganization.
 
-Open the following address in your browser:
+### Project structure
 
-```text
-http://127.0.0.1:8000/login.php
-```
-
-PHP's built-in server is intended for local development only, not production use.
-
-### Current project structure
-
-The following tree reflects the repository's current organization:
+The reorganization branch uses the following structure:
 
 ```text
 .
-├── TCC/
-│   └── global/
-│       ├── connection/       # Database connection
-│       ├── server/           # Database SQL script
-│       └── src/
-│           ├── DAO/          # Data access objects
-│           ├── controllers/  # Application request flows
-│           ├── models/       # Domain models
-│           └── view/
-│               └── public/   # Pages, CSS and JavaScript
-├── .env.example
-├── .gitignore
+├── app/
+│   ├── Controllers/       # Handles and coordinates requests
+│   ├── DAO/               # Data access and persistence operations
+│   ├── Models/            # Domain models and entities
+│   └── ThirdParty/
+│       └── PHPMailer/     # Email delivery library
+├── config/
+│   └── connection/        # Database connection configuration
+├── database/
+│   └── database.sql       # Database script
+├── public/
+│   ├── pages/             # Application pages
+│   └── assets/
+│       ├── css/           # Stylesheets
+│       └── js/            # Browser scripts
+├── vendor/                # Composer-installed dependencies
+├── .env                   # Local configuration; do not commit
 ├── composer.json
 ├── composer.lock
-└── vendor/                   # Generated by Composer; do not commit
+└── README.md
 ```
 
-This structure may change during the ongoing refactoring. Update this document whenever the project structure changes.
+The structure may evolve as Models, DAOs, Controllers, and integration paths are reviewed. This documentation should reflect changes that have actually been implemented in the codebase.
 
-### Contributing
+### Development and contribution
 
-1. Create a branch for your change.
-2. Keep changes small and focused.
-3. Test the affected workflows.
-4. Update the documentation when needed.
-5. Open a Pull Request explaining the purpose and impact of your changes.
+- Use a dedicated branch for each focused set of changes.
+- Keep commits small and clearly scoped.
+- Review affected files before changing other layers.
+- Check the syntax of modified PHP files.
+- Test affected workflows and update this documentation when needed.
+- Explain the purpose and impact of changes in each Pull Request.
 
 ### License
 
-No license has been identified in this repository so far. Contact the author before reusing, distributing, or modifying this project beyond the permissions that apply to it.
+No license has been identified in this repository. Contact the author before reusing, distributing, or modifying the project beyond the permissions that apply to it.
