@@ -1,7 +1,7 @@
 <?php
 
-require dirname(__DIR__, 3) . "/global/connection/conn.php";
-require dirname(__DIR__, 3) . "/global/src/DAO/PacienteDAO.php";
+require dirname(__DIR__, 2) . "/config/connection/conn.php";
+require dirname(__DIR__, 2) . "/app/DAO/PacienteDAO.php";
 $pdo = new Database();
 $pacienteDAO = new PacienteDAO($pdo->getConnection());
 if (isset($_GET['pacienteId']) && is_numeric($_GET['pacienteId'])) {
