@@ -1,10 +1,10 @@
 <?php
 session_start();
 
-require dirname(__DIR__, 3) . "/global/src/models/Usuario.php";
-require dirname(__DIR__, 3) . "/global/src/DAO/UsuarioDAO.php";
-require dirname(__DIR__, 3) . "/global/src/DAO/PacienteDAO.php";
-require dirname(__DIR__, 3) . "/global/connection/conn.php";
+require dirname(__DIR__, 2) . "/app/Models/Usuario.php";
+require dirname(__DIR__, 2) . "/app/DAO/UsuarioDAO.php";
+require dirname(__DIR__, 2) . "/app/DAO/PacienteDAO.php";
+require dirname(__DIR__, 2) . "/config/connection/conn.php";
 
 if (isset($_POST['submit'])) {
     if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -74,7 +74,7 @@ if (isset($_POST['submit'])) {
                 $_SESSION['CPF'] = $CPF;
                 $_SESSION['idMedico'] = $idMedico;
 
-                header("Location:../view/public/setting.php");
+                header("Location:../../public/pages/setting.php");
                 exit();
             } else {
                 echo "Erro ao atualizar os dados";
