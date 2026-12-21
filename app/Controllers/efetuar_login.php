@@ -1,12 +1,12 @@
 <?php
 session_start();
-require_once dirname(__DIR__, 3) . "/global/src/DAO/MedicoDAO.php";
-require_once dirname(__DIR__, 3) . "/global/src/models/Medico.php";
-require_once dirname(__DIR__, 3) . "/global/src/DAO/UsuarioDAO.php";
-require_once dirname(__DIR__, 3) . "/global/src/models/Usuario.php";
-require_once dirname(__DIR__, 3) . "/global/src/models/Paciente.php";
-require_once dirname(__DIR__, 3) . "/global/src/DAO/PacienteDAO.php";
-require_once dirname(__DIR__, 3) . "/global/connection/conn.php";
+require_once dirname(__DIR__, 2) . "/app/DAO/MedicoDAO.php";
+require_once dirname(__DIR__, 2) . "/app/Models/Medico.php";
+require_once dirname(__DIR__, 2) . "/app/DAO/UsuarioDAO.php";
+require_once dirname(__DIR__, 2) . "/app/Models/Usuario.php";
+require_once dirname(__DIR__, 2) . "/app/Models/Paciente.php";
+require_once dirname(__DIR__, 2) . "/app/DAO/PacienteDAO.php";
+require_once dirname(__DIR__, 2) . "/config/connection/conn.php";
 
 if (isset($_POST['submit']) && (!empty($_POST['email']) && (!empty($_POST['senha_crypt'])))) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -23,7 +23,7 @@ if (isset($_POST['submit']) && (!empty($_POST['email']) && (!empty($_POST['senha
                 $_SESSION['crm'] = $medico->getcrm();
                 $_SESSION['nameMedico'] = $medico->getnameMedico();
                 $_SESSION['idUsuario'] = $medico->getIdUsuario();
-                header("Location: ../view/public/platform.php");
+                header("Location: ../../public/pages/platform.php");
             } else {
                 $pacienteDAO = new PacienteDAO($pdo->getConnection());
                 $paciente = $pacienteDAO->buscarPaciente($user->getId());
@@ -44,17 +44,17 @@ if (isset($_POST['submit']) && (!empty($_POST['email']) && (!empty($_POST['senha
                     $_SESSION['CPF'] = $paciente->getCPF();
                     $_SESSION['UF'] = $paciente->getUF();
                     $_SESSION['idMedico'] = $paciente->getidMedico();
-                    header("Location: ../view/public/system.php");
+                    header("Location: ../../public/pages/system.php");
                 }
             }
         } else {
             unset($_SESSION['email']);
             unset($_SESSION['senha_crypt']);
 
-            header("Location: ../view/public/login.php?erro=2");
+            header("Location: ../../public/pages/login.php?erro=2");
         }
     } else {
-        header("Location: ../view/public/login.php?erro=3");
+        header("Location: ../../public/pages/login.php?erro=3");
     }
     die();
 }
