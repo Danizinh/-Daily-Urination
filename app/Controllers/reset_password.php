@@ -1,8 +1,8 @@
 <?php
 session_start();
-require dirname(__DIR__, 3) . "/global/connection/conn.php";
-require dirname(__DIR__, 3) . "/global/src/models/Reset.php";
-require dirname(__DIR__, 3) . "/global/src/DAO/ResetDAO.php";
+require dirname(__DIR__, 2) . "/config/connection/conn.php";
+require dirname(__DIR__, 2) . "/app/Models/Reset.php";
+require dirname(__DIR__, 2) . "/app/DAO/ResetDAO.php";
 
 if (isset($_POST['code'])) {
     $code = $_POST['code'];
@@ -17,19 +17,19 @@ if (isset($_POST['code'])) {
             $email = $result['email'];
             if ($ResetDAO->atualizarSenha($email, $senha_crypt)) {
                 if ($ResetDAO->excluirCode($code)) {
-                    header('Location: ../view/public/login.php?erro=4');
+                    header('Location: ../../public/pages/login.php?erro=4');
                     exit();
                 } else {
-                    header('Location: ../view/public/login.php');
+                    header('Location: ../../public/pages/login.php');
                     exit();
                 }
             } else {
-                header('Location: ../view/public/login.php?erro=2');
+                header('Location: ../../public/pages/login.php?erro=2');
                 exit();
             }
         }
     } else {
-        header('Location: ../view/public/login.php');
+        header('Location: ../../public/pages/login.php');
         exit();
     }
 }
