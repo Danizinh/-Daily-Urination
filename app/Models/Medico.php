@@ -1,23 +1,34 @@
 <?php
-require_once('Usuario.php');
+
+require_once __DIR__ . '/Usuario.php';
+
 class Medico extends Usuario
 {
-    private ?int $id;
+    private ?int $idMedico;
     private string $nameMedico;
     private ?int $crm;
-    protected ?int $idUsuario;
 
     public function __construct(
-        ?int $id, 
-        string $nameMedico, 
+        ?int $idMedico,
+        string $nameMedico,
         ?int $crm,
-        ?int $idUsuario
-        ){
-    
-        $this->id = $id;
+        ?int $idUsuario,
+        string $name = '',
+        string $sobrenome = '',
+        string $email = '',
+        ?string $senha_crypt = null
+    ) {
+        parent::__construct(
+            $idUsuario,
+            $name,
+            $sobrenome,
+            $email,
+            $senha_crypt
+        );
+
+        $this->setIdMedico($idMedico);
         $this->setNameMedico($nameMedico);
-        $this->setcrm($crm);
-        $this->setIdUsuario($idUsuario);
+        $this->setCrm($crm);
     }
 
     public static function __construct2(
@@ -28,44 +39,51 @@ class Medico extends Usuario
         string $name,
         string $senha_crypt,
         string $email
-    ) {
-        $instance = new self($id, $nameMedico, $crm,$idUsuario);
-        $instance->idUsuario = $idUsuario;
-        $instance->name = $name;
-        $instance->email = $email;
-        $instance->senha_crypt = $senha_crypt;
+    ): self {
+        return new self(
+            $id,
+            $nameMedico,
+            $crm,
+            $idUsuario,
+            $name,
+            '',
+            $email,
+            $senha_crypt
+        );
     }
 
-    public function getId():?int
+    public function getIdMedico(): ?int
     {
-        return $this->id;
+        return $this->idMedico;
     }
-    public function setId($newId):void
+
+    public function setIdMedico(?int $idMedico): void
     {
-        $this->id = $newId;
+        $this->idMedico = $idMedico;
     }
-    public function getnameMedico():string
+
+    public function getNameMedico(): string
     {
         return $this->nameMedico;
     }
-    public function setNameMedico($newnameMedico):void
+
+    public function setNameMedico(string $nameMedico): void
     {
-        $this->nameMedico = $newnameMedico;
+        $this->nameMedico = $nameMedico;
     }
-    public function getcrm():?int
+
+    public function getCrm(): ?int
     {
         return $this->crm;
     }
-    public function setcrm($newCrm):void
+
+    public function setCrm(?int $crm): void
     {
-        $this->crm = $newCrm;
+        $this->crm = $crm;
     }
-    public function getIdUsuario():?int
+
+    public function getIdUsuario(): ?int
     {
-        return $this->idUsuario;
-    }
-    public function setIdUsuario($newIdUsuario):void
-    {
-        $this->idUsuario = $newIdUsuario;
+        return parent::getId();
     }
 }
