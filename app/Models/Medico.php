@@ -38,7 +38,8 @@ class Medico extends Usuario
         ?int $idUsuario,
         string $name,
         string $senha_crypt,
-        string $email
+        string $email,
+        string $sobrenome = ''
     ): self {
         return new self(
             $id,
@@ -46,7 +47,7 @@ class Medico extends Usuario
             $crm,
             $idUsuario,
             $name,
-            '',
+            $sobrenome,
             $email,
             $senha_crypt
         );
