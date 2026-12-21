@@ -30,7 +30,6 @@ Com base na implementação atual do repositório, o projeto contempla:
 - Área de acesso do médico para acompanhamento de pacientes.
 - Fluxo de solicitação e redefinição de senha por e-mail (requer configuração de SMTP).
 
-**Em desenvolvimento / a confirmar:** o registro de ingestão de líquidos aparece na proposta original do projeto, mas ainda precisa ser confirmado e integrado à implementação atual.
 
 ### Tecnologias
 
@@ -162,7 +161,6 @@ Based on the current repository implementation, the project includes:
 - A doctor-facing area for patient follow-up.
 - Email-based password reset flow (requires SMTP configuration).
 
-**Planned / to be verified:** fluid intake tracking is mentioned in the original project proposal, but it still needs to be verified and integrated into the current implementation.
 
 ### Technologies
 
