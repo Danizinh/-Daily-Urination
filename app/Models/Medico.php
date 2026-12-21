@@ -2,26 +2,32 @@
 require_once('Usuario.php');
 class Medico extends Usuario
 {
-    private $id;
-    private $nameMedico;
-    private $crm;
-    protected $idUsuario;
-    public function __construct($id, $nameMedico, $crm,$idUsuario)
-    {
+    private ?int $id;
+    private string $nameMedico;
+    private ?int $crm;
+    protected ?int $idUsuario;
+
+    public function __construct(
+        ?int $id, 
+        string $nameMedico, 
+        ?int $crm,
+        ?int $idUsuario
+        ){
+    
         $this->id = $id;
-        $this->nameMedico = $nameMedico;
-        $this->crm = $crm;
-        $this->idUsuario = $idUsuario;
+        $this->setNameMedico($nameMedico);
+        $this->setcrm($crm);
+        $this->setIdUsuario($idUsuario);
     }
 
     public static function __construct2(
-        $id,
-        $nameMedico,
-        $crm,
-        $idUsuario,
-        $name,
-        $senha_crypt,
-        $email
+        ?int $id,
+        string $nameMedico,
+        ?int $crm,
+        ?int $idUsuario,
+        string $name,
+        string $senha_crypt,
+        string $email
     ) {
         $instance = new self($id, $nameMedico, $crm,$idUsuario);
         $instance->idUsuario = $idUsuario;
@@ -30,35 +36,35 @@ class Medico extends Usuario
         $instance->senha_crypt = $senha_crypt;
     }
 
-    public function getId()
+    public function getId():?int
     {
         return $this->id;
     }
-    public function setId($newId)
+    public function setId($newId):void
     {
         $this->id = $newId;
     }
-    public function getnameMedico()
+    public function getnameMedico():string
     {
         return $this->nameMedico;
     }
-    public function setName($newnameMedico)
+    public function setNameMedico($newnameMedico):void
     {
         $this->nameMedico = $newnameMedico;
     }
-    public function getcrm()
+    public function getcrm():?int
     {
         return $this->crm;
     }
-    public function setcrm($newCrm)
+    public function setcrm($newCrm):void
     {
         $this->crm = $newCrm;
     }
-    public function getIdUsuario()
+    public function getIdUsuario():?int
     {
         return $this->idUsuario;
     }
-    public function setIdUsuario($newIdUsuario)
+    public function setIdUsuario($newIdUsuario):void
     {
         $this->idUsuario = $newIdUsuario;
     }

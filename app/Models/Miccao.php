@@ -2,45 +2,56 @@
 require_once dirname(__DIR__, 3) . "/global/src/models/Paciente.php";
 class Miccao extends Paciente
 {
-    private $urgencia;
-    private $horario;
-    private $volume_Urinado;
-    private $idPaciente;
-    private $tipo;
+    private string $urgencia;
+    private ?string $horario;
+    private string $volume_Urinado;
+    private ?int $idPaciente;
+    private string $tipo;
 
-    function __construct($urgencia,  $horario, $volume_Urinado, $idPaciente,$tipo)
+    function __construct(
+    string $urgencia,  
+    ?string $horario, 
+    string $volume_Urinado, 
+    ?int $idPaciente,
+    string $tipo
+    )
     {
         
-        $this->urgencia = $urgencia;
-        $this->horario = $horario;
-        $this->volume_Urinado = $volume_Urinado;
-        $this->idPaciente = $idPaciente;
-        $this->tipo = $tipo;
+        $this->setUrgencia($urgencia);
+        $this->setHorario($horario);
+        $this->setvolumeUrinado($volume_Urinado);
+        $this->setidPaciente($idPaciente);
+        $this->setTipo($tipo);
     }
     public static function __construct3(
-        $normal,
-        $urgencia,
-        $desconfortavel,
-        $horario,
-        $data,
-        $volume_Urinado,
-        $idPaciente,
-        $tipo,
-        $aniversario,
-        $tel,
-        $CEP,
-        $endereco,
-        $bairro,
-        $cidade,
-        $pais,
-        $estado,
-        $genero,
-        $CPF,
-        $idMedico,
-        $id_usuario
+        string $normal,
+        string $urgencia,
+        string $desconfortavel,
+        ?string $horario,
+        ?string $data,
+        string $volume_Urinado,
+        ?int $idPaciente,
+        string $tipo,
+        ?string $aniversario,
+        string $tel,
+        string $CEP,
+        string $endereco,
+        string $bairro,
+        string $cidade,
+        string $pais,
+        string $estado,
+        string $genero,
+        string $CPF,
+        ?int $idMedico,
+        ?int $id_usuario
     ) {
 
-        $instance = new self($urgencia, $horario, $volume_Urinado, $idPaciente,$tipo);
+        $instance = new self(
+            $urgencia, 
+            $horario, 
+            $volume_Urinado, 
+            $idPaciente,
+            $tipo);
 
         $instance->$aniversario = $aniversario;
         $instance->$tel = $tel;
@@ -57,50 +68,49 @@ class Miccao extends Paciente
         $instance->$id_usuario = $id_usuario;
     }
 
-    public function getTipo()
+    public function getTipo():string
     {
         return $this->tipo;
     }
 
-    public function setTipo($tipo): void
+    public function setTipo(string $tipo): void
     {
         $this->tipo = $tipo;
     }
 
-  
-    public function getUrgencia()
+    public function getUrgencia():string 
     {
         return $this->urgencia;
     }
-    public function setUrgencia($newUrgencia)
+    public function setUrgencia(string $newUrgencia):void
     {
         $this->urgencia = $newUrgencia;
     }
-        public function getHorario()
+        public function getHorario():?string 
     {
         return $this->horario;
     }
 
-    public function setHorario($newHorario)
+    public function setHorario(?string $newHorario):void
     {
         $this->horario = $newHorario;
     }
     
 
-    public function getvolumeUrinado()
+    public function getvolumeUrinado():string
     {
         return $this->volume_Urinado;
     }
-    public function setvolumeUrinado($newvolumeUrinado)
+    public function setvolumeUrinado(string $newvolumeUrinado):void
     {
         $this->volume_Urinado = $newvolumeUrinado;
     }
 
-    public function getidPaciente()
+    public function getidPaciente():?int
     {
         return $this->idPaciente;
     }
-    public function setidPaciente($newidPaciente)
+    public function setidPaciente($newidPaciente):void
     {
         $this->idPaciente = $newidPaciente;
     }

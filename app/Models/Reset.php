@@ -2,39 +2,42 @@
 
 class Reset
 {
-    private $id;
-    private $code;
-    private $email;
+    private ?int $id;
+    private ?int $code;
+    private ?string $email;
 
-    function __construct($id, $code, $email)
+    function __construct(
+       ?int $id, 
+       ?int $code,
+       string $email)
     {
-        $this->id = $id;
-        $this->code = $code;
-        $this->email = $email;
+        $this->setId($id);
+        $this->setCode($code);
+        $this->setEmail($email);
     }
 
-    public function getId()
+    public function getId():?int
     {
         return $this->id;
     }
-    public function setId($newId)
+    public function setId(?int $newId):void
     {
         $this->email = $newId;
     }
-    public function getcode()
+    public function getcode():?int
     {
         return $this->code;
     }
-    public function setCode($newCode)
+    public function setCode(?int $newCode):void
     {
         $this->code = $newCode;
     }
 
-    public function getEmail()
+    public function getEmail():string
     {
         return $this->email;
     }
-    public function setEmail($new_email)
+    public function setEmail(string $new_email):void
     {
         $this->email = $new_email;
     }

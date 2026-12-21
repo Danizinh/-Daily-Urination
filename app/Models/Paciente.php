@@ -2,55 +2,79 @@
 include_once dirname(__DIR__, 3) . "/global/src/models/Usuario.php";
 class Paciente extends Usuario
 {
-    private $id;
-    private $aniversario;
-    private $tel;
-    private $CEP;
-    private $endereco;
-    private $bairro;
-    private $cidade;
-    private $genero;
-    private $CPF;
-    private $UF;
-    private $idMedico;
-    private $id_usuario;
+    private ?int $id;
+    private ?string $aniversario;
+    private string $tel;
+    private string $CEP;
+    private string $endereco;
+    private string $bairro;
+    private string $cidade;
+    private string $genero;
+    private string $CPF;
+    private string $UF;
+    private ?int $idMedico;
+    private ?int $id_usuario;
 
-    function __construct($id, $aniversario, $tel, $CEP, $endereco, $bairro, $cidade, $genero, $CPF,$UF,$idMedico, $id_usuario)
+    function __construct(
+    ?int $id, 
+    ?string $aniversario, 
+    string $tel, 
+    string $CEP, 
+    string $endereco, 
+    string $bairro, 
+    string $cidade, 
+    string $genero, 
+    string $CPF,
+    string $UF,
+    ?int $idMedico, 
+    ?int $id_usuario)
     {
-        $this->id = $id;
-        $this->aniversario = $aniversario;
-        $this->tel = $tel;
-        $this->CEP = $CEP;
-        $this->endereco = $endereco;
-        $this->bairro = $bairro;
-        $this->cidade = $cidade;
-        $this->genero = $genero;
-        $this->CPF = $CPF;
-        $this->UF = $UF;
-        $this->idMedico = $idMedico;
-        $this->id_usuario = $id_usuario;
+        $this->setId($id);
+        $this->setBirthday($aniversario);
+        $this->setTel($tel);
+        $this->setCEP($CEP);
+        $this->setEndereco( $endereco);
+        $this->setBairro($bairro);
+        $this->setCidade($cidade);
+        $this->setGenero($genero);
+        $this->setCEP($CPF);
+        $this->setUF($UF);
+        $this->setidMedico($idMedico);
+        $this->setId($id_usuario);
     }
 
     public static function __construct1(
-        $id,
-        $name,
-        $sobrenome,
-        $email,
-        $senha_crypt,
-        $aniversario,
-        $tel,
-        $CEP,
-        $endereco,
-        $bairro,
-        $cidade,
-        $genero,
-        $CPF,
-        $UF,
-        $idMedico,
-        $id_usuario
+    ?int $id,
+    string $name,
+    string $sobrenome,
+    string $email,
+    ?string $senha_crypt,
+    ?string $aniversario,
+    string $tel,
+    string $CEP,
+    string $endereco,
+    string $bairro,
+    string $cidade,
+    string $genero,
+    string $CPF,
+    string $UF,
+    ?int $idMedico,
+    ?int $id_usuario
     )
     {
-        $instance = new self($id, $aniversario, $tel, $CEP, $endereco, $bairro, $cidade, $genero, $CPF, $UF, $idMedico, $id_usuario);
+        $instance = new self(
+            $id, 
+            $aniversario, 
+            $tel, 
+            $CEP, 
+            $endereco, 
+            $bairro, 
+            $cidade, 
+            $genero, 
+            $CPF, 
+            $UF, 
+            $idMedico, 
+            $id_usuario);
 
         $instance->name = $name;
         $instance->sobrenome = $sobrenome;
@@ -60,39 +84,39 @@ class Paciente extends Usuario
         return $instance;
     }
 
-    public function getIdPaciente()
+    public function getIdPaciente():?int 
     {
         return $this->id;
     }
 
-    public function setIdPaciente($id)
+    public function setIdPaciente(?int $id)
     {
         $this->id = $id;
     }
 
-    public function getid_usuario()
+    public function getid_usuario():?int
     {
         return $this->id_usuario;
     }
-    public function setId($newid_usuario)
+    public function setId(?int $newid_usuario):void
     {
         $this->id_usuario = $newid_usuario;
     }
-    public function getAniversario()
+    public function getAniversario():?string
     {
         return $this->aniversario;
     }
 
-    public function getIdade()
+    public function getIdade():?string
     {
         $ano = idate("Y");
         return ($ano - $this->aniversario->format("Y"));
     }
-    public function setBirthday($newAniversario)
+    public function setBirthday(?string $newAniversario):void
     {
         $this->aniversario = $newAniversario;
     }
-    public function getTel()
+    public function getTel():string
     {
         return $this->tel;
     }

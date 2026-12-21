@@ -1,59 +1,64 @@
 <?php
 class Usuario
 {
-    protected $idUsuario;
-    protected $name;
-    protected $sobrenome;
-    protected $email;
-    protected $senha_crypt;
+    protected ?int $idUsuario;
+    protected string $name;
+    protected string $sobrenome;
+    protected string $email;
+    protected ?string $senha_crypt;
 
 
-    function __construct($id, $name, $sobrenome, $email, $senha_crypt)
+    function __construct(
+    ?int $id, 
+    string $name, 
+    string $sobrenome, 
+    string $email, 
+    ?string $senha_crypt)
     {
-        $this->idUsuario = $id;
-        $this->name = $name;
-        $this->sobrenome = $sobrenome;
-        $this->email = $email;
-        $this->senha_crypt = $senha_crypt;
+        $this->setId($id);
+        $this->setId($name);
+        $this->setsobrenome($sobrenome);
+        $this->setEmail($email);
+        $this->setPassword($senha_crypt);
     }
 
-    public function getId()
+    public function getId():?int
     {
         return $this->idUsuario;
     }
-    public function setId($newId)
+    public function setId(?int $newId):void 
     {
         $this->idUsuario = $newId;
     }
-    public function getName()
+    public function getName():string
     {
         return $this->name;
     }
-    public function setName($newNome)
+    public function setName(string $newNome):void
     {
         $this->name = $newNome;
     }
-    public function getsobrenome()
+    public function getsobrenome():string
     {
         return $this->sobrenome;
     }
-    public function setsobrenome($newsobrenome)
+    public function setsobrenome(string $newsobrenome):void
     {
         $this->sobrenome = $newsobrenome;
     }
-    public function getEmail()
+    public function getEmail():string
     {
         return $this->email;
     }
-    public function setEmail($newEmail)
+    public function setEmail(string $newEmail):void
     {
         $this->email = $newEmail;
     }
-    public function getPassword()
+    public function getPassword():string
     {
         return $this->senha_crypt;
     }
-    public function setPassword($newPassword)
+    public function setPassword(string $newPassword):void
     {
         $this->senha_crypt = $newPassword;
     }
