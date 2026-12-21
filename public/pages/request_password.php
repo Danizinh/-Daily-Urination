@@ -9,10 +9,10 @@ session_start();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../src/styles/style.css">
+    <link rel="stylesheet" href="../assets/css/legacy-style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../view/src/styles/style.css">
+    <link rel="stylesheet" href="../assets/css/legacy-style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100&display=swap" rel="stylesheet">
     <title>Faça login</title>
 </head>
@@ -23,7 +23,7 @@ session_start();
             <div class="card-header">
                 <h1>Alteraçao de senha</h1>
             </div>
-            <form class="card-form" action="../../controllers/reset_password.php" method="POST">
+            <form class="card-form" action="../../app/Controllers/reset_password.php" method="POST">
                 <div class="form-item">
                     <input class="form-control" id="senha_crypt" type="password" name="senha_crypt" required
                         placeholder="****************">
