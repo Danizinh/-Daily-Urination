@@ -5,7 +5,7 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
 } else {
     unset($_SESSION['email']);
     unset($_SESSION['senha_crypt']);
-    header('Location: ../../view/public/login.php');
+    header('Location: login.php');
 }
 ?>
 <!DOCTYPE html>
@@ -15,9 +15,9 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
     <meta charset="UTF-8">
     <title>System of login</title>
     <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="../public/assets/css/style.css">
-    <link rel="stylesheet" href="../public/assets/css/profile.css">
-    <link rel="stylesheet" href="../public/assets/css/bootstrap.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/profile.css">
+    <link rel="stylesheet" href="../assets/css/bootstrap.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200&family=Nunito:wght@200&display=swap" rel="stylesheet">
@@ -34,14 +34,14 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
         </div>
         <ul class="nav-list">
             <li>
-                <a href="../public/system.php">
+                <a href="system.php">
                     <i class='bx bx-grid-alt'></i>
                     <span class="links_name">Dashboard</span>
                 </a>
                 <span class="tooltip">Dashboard</span>
             </li>
             <li>
-                <a href="../../view/public/analytics.php">
+                <a href="analytics.php">
                     <i class='bx bx-pie-chart-alt-2'></i>
                     <span class="links_name">Analytics</span>
                 </a>
@@ -49,7 +49,7 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
             </li>
 
             <li>
-                <a href="../public/setting.php">
+                <a href="setting.php">
                     <i class='bx bx-cog'></i>
                     <span class="links_name">Setting</span>
                 </a>
@@ -58,7 +58,7 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
             <li class="profile">
 
                 <div class="d-flex">
-                    <a href="../../controllers/exit.php" class="btn btn-danger me-5"><i class='bx bx-log-out' id="log_out"></i></a>
+                    <a href="../../app/Controllers/exit.php" class="btn btn-danger me-5"><i class='bx bx-log-out' id="log_out"></i></a>
                 </div>
             </li>
         </ul>
@@ -81,7 +81,7 @@ if (isset($_SESSION['email']) and isset($_SESSION['senha_crypt'])) {
 
         </div>
     </section>
-    <script src="../public/assets/js/script.js"></script>
+    <script src="../assets/js/script.js"></script>
 </body>
 
 </html>
