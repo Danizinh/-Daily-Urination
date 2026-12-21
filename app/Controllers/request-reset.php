@@ -4,12 +4,12 @@ session_start();
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require dirname(__DIR__, 3) . "/global/src/models/Reset.php";
-require dirname(__DIR__, 3) . "/global/src/DAO/ResetDAO.php";
-require dirname(__DIR__, 3) . "/global/src/controllers/PHPMailer/src/Exception.php";
-require dirname(__DIR__, 3) . "/global/src/controllers/PHPMailer/src/PHPMailer.php";
-require dirname(__DIR__, 3) . "/global/src/controllers/PHPMailer/src/SMTP.php";
-require dirname(__DIR__, 3) . "/global/connection/conn.php";
+require dirname(__DIR__, 2) . "/app/Models/Reset.php";
+require dirname(__DIR__, 2) . "/app/DAO/ResetDAO.php";
+require dirname(__DIR__, 2) . "/app/ThirdParty/PHPMailer/src/Exception.php";
+require dirname(__DIR__, 2) . "/app/ThirdParty/PHPMailer/src/PHPMailer.php";
+require dirname(__DIR__, 2) . "/app/ThirdParty/PHPMailer/src/SMTP.php";
+require dirname(__DIR__, 2) . "/config/connection/conn.php";
 
 if (isset($_POST["email"])) {
     $email = $_POST["email"];
@@ -35,21 +35,21 @@ if (isset($_POST["email"])) {
                     $mail->addReplyTo('no-reply@yourdomain.com', 'No reply');
                     $mail->setFrom('your-valid-email@yourdomain.com', 'Daniela');
 
-                    $url = "http://" . $_SERVER["HTTP_HOST"] . "/daily-voiding/TCC/global/src/view/public/request_password.php?code=" . $code;
+                    $url = "http://" . $_SERVER["HTTP_HOST"] . "/daily-voiding/public/pages/request_password.php?code=" . $code;
                     $mail->isHTML(true);
                     $mail->Subject = 'Redefinicao de Senha';
                     $mail->Body = "<h1 style='color:  rgba(0, 0, 0, 0.5);'> Clique no link abaixo para cadastrar sua senha </h1> Clique <a href='$url'> aqui </a> para trocar a senha";
                     $mail->send();
-                    header('Location: ../view/public/login.php?erro=3');
+                    header('Location: ../../public/pages/login.php?erro=3');
                 } catch (Exception $e) {
                     echo "Message could not be sent. Mailer Error:" . $mail->ErrorInfo;
                 }
             } else {
-                header("Location: ../view/public/request-reset.php?erro=1");
+                header("Location: ../../public/pages/request-reset.php?erro=1");
             }
             exit();
         }
     } else {
-        header("Location: ../view/public/request-reset.php");
+        header("Location: ../../public/pages/request-reset.php");
     }
 }
