@@ -87,68 +87,7 @@ composer install
 
 O Composer instalará as dependências registradas em `composer.lock` e criará a pasta `vendor/`.
 
-#### 3. Configure as variáveis de ambiente
-
-Crie uma cópia do modelo:
-
-macOS / Linux:
-
-```bash
-cp .env.example .env
-```
-
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Edite o arquivo `.env` com os dados do seu ambiente local. Exemplo:
-
-```env
-APP_ENV=development
-APP_DEBUG=true
-
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=dados
-DB_USER=seu_usuario
-DB_PASSWORD=sua_senha
-
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_ENCRYPTION=tls
-SMTP_USER=
-SMTP_PASSWORD=
-SMTP_FROM_EMAIL=
-SMTP_FROM_NAME=
-```
-
-**Importante:** nunca coloque senhas reais no `.env.example`, em commits ou em mensagens públicas. O arquivo `.env` deve permanecer local e estar listado no `.gitignore`.
-
-> **Estado da integração:** o pacote `vlucas/phpdotenv` já está declarado nas dependências do Composer, mas a classe de conexão atualmente presente no código ainda contém configurações diretamente no PHP. A leitura do `.env` precisa ser integrada ao bootstrap/conexão antes que as variáveis acima sejam utilizadas pela aplicação. Não considere a configuração de ambiente concluída até essa integração ser implementada e testada.
-
-#### 4. Prepare o banco de dados
-
-Crie um banco MySQL chamado `dados` e configure o usuário e a senha no seu ambiente local.
-
-O arquivo de referência do esquema está em:
-
-```text
-TCC/global/server/database.sql
-```
-
-**Atenção antes de executar:** revise esse script. Na versão atual do repositório ele contém uma instrução `DROP DATABASE dados;` no final, que pode apagar o banco recém-criado e seus dados. Remova essa instrução antes de importar o esquema. Faça backup de qualquer banco que contenha dados importantes.
-
-Depois de revisar o arquivo, importe o esquema usando seu cliente MySQL, por exemplo:
-
-```bash
-mysql -u seu_usuario -p dados < TCC/global/server/database.sql
-```
-
-Se o script contiver comandos `CREATE DATABASE` e `USE`, confirme que eles correspondem ao banco que você pretende utilizar.
-
-#### 5. Inicie o servidor local
+#### 3. Inicie o servidor local
 
 A página de login está atualmente em `TCC/global/src/view/public/login.php`. A partir da raiz do repositório, execute:
 
@@ -188,18 +127,6 @@ A estrutura abaixo representa a organização existente no repositório neste mo
 ```
 
 A estrutura poderá mudar durante a etapa de reorganização. Quando isso acontecer, este documento deverá ser atualizado junto com as alterações.
-
-### Segurança e limitações conhecidas
-
-Este repositório está em processo de modernização e **não deve ser considerado pronto para produção**. Entre os pontos que precisam de revisão estão:
-
-- Substituir o uso de MD5 no fluxo de senhas por `password_hash()` e `password_verify()`, incluindo uma estratégia de migração das senhas existentes.
-- Carregar credenciais exclusivamente por configuração segura, sem valores secretos no código.
-- Revisar o fluxo de redefinição de senha, incluindo geração de tokens seguros, expiração e uso único.
-- Revisar validação de entrada, autorização, sessões, proteção CSRF e tratamento de erros.
-- Adicionar testes automatizados e instruções de execução.
-
-Se alguma credencial real já foi publicada no histórico do Git, **troque/revogue essa credencial**. Remover o valor do arquivo ou adicionar o caminho ao `.gitignore` não apaga versões antigas do histórico.
 
 ### Como contribuir
 
@@ -292,68 +219,7 @@ composer install
 
 Composer will install the dependencies recorded in `composer.lock` and create the `vendor/` directory.
 
-#### 3. Configure environment variables
-
-Create your local environment file from the example:
-
-macOS / Linux:
-
-```bash
-cp .env.example .env
-```
-
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Edit `.env` with your local settings. Example:
-
-```env
-APP_ENV=development
-APP_DEBUG=true
-
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=dados
-DB_USER=your_user
-DB_PASSWORD=your_password
-
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_ENCRYPTION=tls
-SMTP_USER=
-SMTP_PASSWORD=
-SMTP_FROM_EMAIL=
-SMTP_FROM_NAME=
-```
-
-**Important:** never put real credentials in `.env.example`, commits, or public messages. Keep `.env` on your local machine and make sure it is ignored by Git.
-
-> **Integration status:** `vlucas/phpdotenv` is declared as a Composer dependency, but the current database connection class still contains configuration values directly in PHP. The application bootstrap/database connection must be updated to load `.env` before these variables can be used. Do not consider environment configuration complete until this integration has been implemented and tested.
-
-#### 4. Set up the database
-
-Create a MySQL database named `dados` and configure your local database username and password.
-
-The reference schema is located at:
-
-```text
-TCC/global/server/database.sql
-```
-
-**Review the SQL file before running it:** the current version contains a `DROP DATABASE dados;` statement at the end. This can delete the database and its data after the schema statements run. Remove that statement before importing the schema. Back up any database containing data you need to keep.
-
-After reviewing the script, import it with your MySQL client. For example:
-
-```bash
-mysql -u your_user -p dados < TCC/global/server/database.sql
-```
-
-If the script includes `CREATE DATABASE` and `USE` statements, make sure they target the database you intend to use.
-
-#### 5. Start the local server
+#### 3. Start the local server
 
 The current login page is located at `TCC/global/src/view/public/login.php`. From the repository root, run:
 
@@ -393,18 +259,6 @@ The following tree reflects the repository's current organization:
 ```
 
 This structure may change during the ongoing refactoring. Update this document whenever the project structure changes.
-
-### Security and known limitations
-
-This repository is being modernized and **must not be considered production-ready**. Areas that still require review include:
-
-- Replace MD5 password handling with `password_hash()` and `password_verify()`, including a migration strategy for existing passwords.
-- Load credentials from secure configuration rather than hardcoding secrets.
-- Review the password reset flow, including secure token generation, expiration, and single-use behavior.
-- Review input validation, authorization, sessions, CSRF protection, and error handling.
-- Add automated tests and document how to run them.
-
-If a real credential has ever been committed to Git history, **rotate or revoke it**. Removing a secret from the current file or adding it to `.gitignore` does not remove it from previous commits.
 
 ### Contributing
 
