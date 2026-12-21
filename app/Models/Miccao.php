@@ -106,15 +106,4 @@ class Miccao
     {
         $this->idPaciente = $newIdPaciente;
     }
-
-    // Aliases para manter compatibilidade com chamadas existentes.
-    public function getvolumeUrinado(): string
-    {
-        return $this->getVolumeUrinado();
-    }
-
-    public function getidPaciente(): ?int
-    {
-        return $this->getIdPaciente();
-    }
 }
