@@ -16,7 +16,7 @@
 
 **Daily Urination** é uma aplicação acadêmica que propõe um diário miccional digital. Pacientes podem registrar episódios de micção, enquanto profissionais de saúde podem consultar informações relacionadas ao acompanhamento.
 
-O objetivo desta etapa de desenvolvimento é modernizar e reorganizar a estrutura do projeto, melhorar a separação de responsabilidades e tornar o código mais claro e fácil de manter. O foco atual está na organização do backend e na estrutura orientada a objetos; a interface poderá ser aprimorada em uma etapa posterior.
+As modernizações realizadas nesta etapa incluem a reorganização dos diretórios, a padronização dos caminhos entre arquivos, a separação mais clara das camadas da aplicação e a revisão das Models com foco em orientação a objetos, tipagem e consistência dos métodos. Essas alterações tornam a estrutura do backend mais organizada e facilitam a manutenção do código.
 
 A aplicação não substitui avaliação, diagnóstico ou orientação médica.
 
@@ -31,7 +31,6 @@ Com base na implementação existente, o projeto contempla:
 - Consulta de registros e visualização de informações relacionadas aos pacientes.
 - Fluxo de redefinição de senha por e-mail, sujeito à configuração do serviço de envio.
 
-Algumas funcionalidades e integrações ainda podem exigir revisão e validação.
 
 ### Tecnologias
 
@@ -82,7 +81,6 @@ composer install
 
 5. Configure o servidor web para servir os arquivos públicos a partir de `public/`. Para desenvolvimento local, confirme os caminhos de entrada da aplicação antes de iniciar o servidor.
 
-> A configuração de execução ainda deve ser validada após a reorganização dos caminhos e das dependências entre as camadas.
 
 ### Estrutura do projeto
 
@@ -112,7 +110,7 @@ A branch de reorganização utiliza a seguinte estrutura:
 └── README.md
 ```
 
-A organização pode evoluir conforme a revisão das Models, DAOs, Controllers e dos caminhos de integração. A estrutura documentada deve acompanhar as alterações efetivamente realizadas no código.
+A estrutura apresentada registra a organização de diretórios adotada nesta etapa de modernização.
 
 ### Desenvolvimento e contribuição
 
@@ -135,7 +133,7 @@ Este repositório não apresenta uma licença de uso identificada. Antes de reut
 
 **Daily Urination** is an academic application built around the idea of a digital voiding diary. Patients can record urination events, while healthcare professionals can review information related to patient follow-up.
 
-The current development phase focuses on modernizing and reorganizing the project structure, improving separation of concerns, and making the codebase easier to understand and maintain. The current priority is backend organization and object-oriented structure; the user interface can be improved in a later phase.
+The modernization work completed in this phase includes directory reorganization, consistent file paths, clearer separation of application layers, and a review of the Models focused on object-oriented design, type declarations, and method consistency. These changes provide a more organized backend structure and improve code maintainability.
 
 This application does not replace medical assessment, diagnosis, or professional advice.
 
@@ -150,7 +148,6 @@ Based on the existing implementation, the project includes:
 - Record retrieval and patient-related information views.
 - Email-based password reset flow, subject to email service configuration.
 
-Some features and integrations may still require review and validation.
 
 ### Technologies
 
@@ -201,7 +198,6 @@ composer install
 
 5. Configure the web server to serve public files from `public/`. For local development, verify the application's entry points before starting the server.
 
-> The runtime configuration still needs to be validated after the path and layer-dependency reorganization.
 
 ### Project structure
 
@@ -231,7 +227,7 @@ The reorganization branch uses the following structure:
 └── README.md
 ```
 
-The structure may evolve as Models, DAOs, Controllers, and integration paths are reviewed. This documentation should reflect changes that have actually been implemented in the codebase.
+The structure shown here documents the directory organization adopted in this modernization phase.
 
 ### Development and contribution
 
